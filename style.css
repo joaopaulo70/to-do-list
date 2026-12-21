@@ -5,6 +5,7 @@
     --secundary: rgb(45, 48, 70);
     --tertiary: rgb(133, 93, 246);
     --quaternary: rgb(255, 255, 255);
+    --quinery: rgb(32, 34, 47);
     --sun: rgb(245, 197, 98);
 }
 
@@ -139,5 +140,48 @@ header h1 {
 
 #all {
     color: var(--quaternary);
+    background-color: var(--tertiary);
+}
+
+#todo-list {
+    display: flex;
+    flex-flow: column nowrap;
+}
+
+.todo {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--quinery);
+    margin: 0.5rem 0;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+}
+
+.text {
+    display:flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+}
+
+.toolbar {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.control-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2rem;
+    height: 2rem;
+    background-color: transparent;
+    color: var(--quaternary);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.control-btn:hover {
     background-color: var(--tertiary);
 }
