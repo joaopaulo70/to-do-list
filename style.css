@@ -1,15 +1,11 @@
 @charset "UTF-8";
 
 :root {
-    --lightPrimary: rgb(234, 240, 252);
-    --lightSecundary: rgb(255, 255, 255);
-    --lightTertiary: rgb(63, 133, 252);
-    --lightQuaternary: rgb(15, 19, 45);
+    --primary: rgb(234, 240, 252);
+    --secundary: rgb(255, 255, 255);
+    --tertiary: rgb(63, 133, 252);
+    --quaternary: rgb(15, 19, 45);
 
-    --darkPrimary: rgb(24, 26, 39);
-    --darkSecundary: rgb(45, 48, 70);
-    --darkTertiary: rgb(133, 93, 246);
-    --darkQuaternary: rgb(255, 255, 255);
     --sun: rgb(245, 197, 98);
     --moon: rgb(188, 163, 250);
 }
@@ -32,8 +28,8 @@
 
 body {
     align-items: center;
-    background-color: var(--lightPrimary);
-    color: var(--lightQuaternary);
+    background-color: var(--primary);
+    color: var(--quaternary);
     font-family: 'Helvetica';
     padding: 1.5rem;
     transition: 0.3s;
@@ -65,12 +61,15 @@ header h1 {
     gap: 0.75rem;
 }
 
+#btn-mode {
+    border: none;
+    background-color: transparent;
+}
+
 #lightMode, #darkMode {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--lightPrimary);
-    color: var(--sun);
     border: none;
     width: 2rem;
     height: 2rem;
@@ -78,16 +77,33 @@ header h1 {
     cursor: pointer;
 }
 
-#darkMode {
+#lightMode {
     display: none;
+    color: var(--sun);
+    border-radius: 50%;
+    padding: 3px;
+}
+
+#lightMode:hover {
+    background-color: var(--tertiary);
+}
+
+#darkMode {
+    display: block;
     color: var(--moon);
+    border-radius: 50%;
+    padding: 3px;
+}
+
+#darkMode:hover {
+    background-color: var(--tertiary);
 }
 
 #btn-check-title {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--lightTertiary);
+    background-color: var(--tertiary);
     color: white;
     width: 2.5rem;
     height: 2.5rem;
@@ -112,8 +128,8 @@ header h1 {
     min-width: 0;
     height: 2.8rem;
     border-radius: 10px 27px 27px 10px;
-    color: var(--lightQuaternary);
-    background-color: var(--lightSecundary);
+    color: var(--quaternary);
+    background-color: var(--secundary);
     border: none;
     padding: 10px 3.5rem 10px 10px;
 }
@@ -122,7 +138,7 @@ header h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--lightQuaternary);
+    color: var(--quaternary);
     position: absolute;
     top: 50%;
     right: 0;
@@ -130,15 +146,15 @@ header h1 {
     height: 2.8rem;
     border-radius: 50%;
     border: none;
-    background-color: var(--lightTertiary);
+    background-color: var(--tertiary);
     transform: translateY(-50%);
     transition: .3s;
     cursor: pointer;
 }
 
 #add-btn:hover {
-    color: var(--lightTertiary);
-    background-color: var(--lightQuaternary);
+    color: var(--tertiary);
+    background-color: var(--quaternary);
 }
 
 #filters {
@@ -154,13 +170,13 @@ header h1 {
     border-radius: 30px;
     cursor: pointer;
     transition: 0.3s;
-    color: var(--lightQuaternary);
-    background-color: var(--lightPrimary);
+    color: var(--quaternary);
+    background-color: var(--primary);
 }
 
 .filter-btn:hover {
-    color: var(--lightQuaternary);
-    background-color: var(--lightTertiary);
+    color: var(--quaternary);
+    background-color: var(--tertiary);
 }
 
 #todo-list {
@@ -171,7 +187,7 @@ header h1 {
 .todo {
     display: flex;
     justify-content: space-between;
-    background-color: var(--lightSecundary);
+    background-color: var(--secundary);
     margin: 0.5rem 0;
     padding: 0.5rem 1rem;
     border-radius: 1rem;
@@ -195,7 +211,7 @@ header h1 {
     width: 2rem;
     height: 2rem;
     background-color: transparent;
-    color: var(--lightQuaternary);
+    color: var(--quaternary);
     border: none;
     border-radius: 50%;
     cursor: pointer;
@@ -203,7 +219,7 @@ header h1 {
 }
 
 .control-btn:hover {
-    background-color: var(--lightTertiary);
+    background-color: var(--tertiary);
 }
 
 .text.completed {
@@ -212,5 +228,11 @@ header h1 {
 }
 
 .dark {
-    background-color: var(--darkPrimary);
+    --primary: rgb(24, 26, 39);
+    --secundary: rgb(45, 48, 70);
+    --tertiary: rgb(133, 93, 246);
+    --quaternary: rgb(255, 255, 255);
+    --quinery: rgb(32, 34, 47);
+    --sun: rgb(245, 197, 98);
+    --moon: rgb(188, 163, 250);
 }
