@@ -5,14 +5,27 @@ const addBtn = document.querySelector('#add-btn');
 const all = document.querySelector('#all');
 const pending = document.querySelector('#pending');
 const finished = document.querySelector('#finished');
-const checkBtn = document.querySelector('#check');
-const deleteBtn = document.querySelector('#delete');
 const addList = document.querySelector('#todo-list');
 const text = document.querySelector('.text');
 const btnMode = document.querySelector('#btn-mode')
 const lightMode = document.querySelector('#lightMode');
 const darkMode = document.querySelector('#darkMode');
 const body = document.querySelector('body');
+const filterButtons = document.querySelectorAll('.filter-btn');
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        filterButtons.forEach(otherButton => {
+            otherButton.classList.remove('active');
+            otherButton.setAttribute('aria-pressed', 'false');
+        });
+
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+
+        applyFilter(button.id)
+    });
+});
 
 // Functions
 function add() {
@@ -42,6 +55,7 @@ function add() {
         toolbar.appendChild(check);
         toolbar.appendChild(del);
         addList.appendChild(todo);
+        saveTodo()
 
         addInput.focus();
         addInput.value = '';
@@ -52,11 +66,13 @@ function finish(buttonCheck) {
     const todo = buttonCheck.closest('.todo');
     const text = todo.querySelector('.text');
     text.classList.toggle('completed');
+    saveTodo();
 }
 
 function del(buttonDel) {
     const todo = buttonDel.closest('.todo');
-    todo.remove()
+    todo.remove();
+    saveTodo();
 }
 
 function setMode(isDark) {
@@ -79,6 +95,28 @@ function loadTheme() {
     const isDark = savedTheme === null ? body.classList.contains('dark') : savedTheme === 'dark';
 
     setMode(isDark);
+}
+
+function saveTodo() {
+    localStorage.setItem('todo', addList.innerHTML);
+}
+
+function loadTodo() {
+    const savedTodos = localStorage.getItem('todo')
+    if (savedTodos) {
+        addList.innerHTML = savedTodos
+    };
+};
+
+function applyFilter(filter) {
+    addList.querySelectorAll('.todo').forEach(todo => {
+        const isCompleted = todo.querySelector('.text').classList.contains('completed');
+        const show = 
+        filter === 'all' ||
+        (filter === 'pending' && !isCompleted) ||
+        (filter === 'finished' && isCompleted)
+        todo.style.display = show ? '' : 'none';
+    })
 }
 
 // Events
@@ -106,3 +144,4 @@ addList.addEventListener('click', e => {
 
 btnMode.addEventListener('click', changeMode);
 loadTheme();
+loadTodo();

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <!-- Google Fonts -->
      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add,delete,check,light_mode,dark_mode" />
+     <link rel="shortcut icon" href="icon/checklist-icon.svg" type="image/checklist-icon">
      <!-- JavaScript -->
       <script src="script.js" defer></script>
 </head>
@@ -38,37 +39,13 @@
         </form>
 
         <div id="filters">
-            <button class="filter-btn" id="all" aria-pressed="true">Todas</button>
-            <button class="filter-btn" id="pending">Pendentes</button>
-            <button class="filter-btn" id="finished">Concluídas</button>
+            <button class="filter-btn active" id="all" aria-pressed="true">Todas</button>
+            <button class="filter-btn" id="pending" aria-pressed="false">Pendentes</button>
+            <button class="filter-btn" id="finished" aria-pressed="false">Concluídas</button>
         </div>
 
         <div id="todo-list">
-
-            <div class="todo">
-                <div class="text">Alguma coisa</div>
-                <div class="toolbar">
-                    <button class="control-btn check">
-                        <span class="material-symbols-outlined">check</span>
-                    </button>
-                    <button class="control-btn delete">
-                        <span class="material-symbols-outlined">delete</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="todo">
-                <div class="text">Alguma coisa</div>
-                <div class="toolbar">
-                    <button class="control-btn check">
-                        <span class="material-symbols-outlined">check</span>
-                    </button>
-                    <button class="control-btn delete">
-                        <span class="material-symbols-outlined">delete</span>
-                    </button>
-                </div>
-            </div>
-            
+            <!-- Todo blocks -->
         </div>
     </section>
 </body>
